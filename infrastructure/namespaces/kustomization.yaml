@@ -3,6 +3,7 @@ kind: Kustomization
 resources:
   - cert-manager.yaml
   - container-registry.yaml
+  - litellm.yaml
   - longhorn.yaml
   - open-webui.yaml
   - pihole.yaml
