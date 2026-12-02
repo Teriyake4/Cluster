@@ -7,4 +7,5 @@ resources:
   - longhorn.yaml
   - open-webui.yaml
   - pihole.yaml
+  - postgres.yaml
   - tailscale.yaml
