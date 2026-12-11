@@ -29,14 +29,14 @@ patches:
               memory: "2Gi"
           persistence:
             enabled: true
-            size: 2Gi
+            size: 5Gi
           ingress:
             enabled: false
           ollama:
             enabled: false
           extraEnvVars:
             - name: WEBUI_AUTH
-              value: "false"
+              value: "true"
             - name: ENABLE_OLLAMA_API
               value: "false"
             - name: ENABLE_MEMORY_BACKGROUND_REVIEW
