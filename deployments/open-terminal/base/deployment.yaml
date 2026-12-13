@@ -18,7 +18,7 @@ spec:
       automountServiceAccountToken: false
       containers:
         - name: open-terminal
-          image: ghcr.io/open-webui/open-terminal:0.13.0
+          image: ghcr.io/open-webui/open-terminal:0.19.1
           args:
             - run
             - --port
