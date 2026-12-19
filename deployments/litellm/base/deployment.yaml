@@ -37,11 +37,46 @@ spec:
                 secretKeyRef:
                   name: litellm-secrets
                   key: LITELLM_MASTER_KEY
+            - name: SALT_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: litellm-secrets
+                  key: SALT_KEY
+            - name: UI_USERNAME
+              valueFrom:
+                secretKeyRef:
+                  name: litellm-secrets
+                  key: UI_USERNAME
+            - name: UI_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: litellm-secrets
+                  key: UI_PASSWORD
             - name: DATABASE_URL
               valueFrom:
                 secretKeyRef:
                   name: litellm-secrets
                   key: DATABASE_URL
+            - name: LLAMA_API_KEY_RYZEN
+              valueFrom:
+                secretKeyRef:
+                  name: litellm-secrets
+                  key: LLAMA_API_KEY_RYZEN
+            - name: LLAMA_API_KEY_FRAMEWORK
+              valueFrom:
+                secretKeyRef:
+                  name: litellm-secrets
+                  key: LLAMA_API_KEY_FRAMEWORK
+            - name: LLAMA_API_BASE_RYZEN
+              valueFrom:
+                secretKeyRef:
+                  name: litellm-secrets
+                  key: LLAMA_API_BASE_RYZEN
+            - name: LLAMA_API_BASE_FRAMEWORK
+              valueFrom:
+                secretKeyRef:
+                  name: litellm-secrets
+                  key: LLAMA_API_BASE_FRAMEWORK
             - name: GITHUB_COPILOT_TOKEN_DIR
               value: "/copilot-token"
             - name: GITHUB_COPILOT_ACCESS_TOKEN_FILE
