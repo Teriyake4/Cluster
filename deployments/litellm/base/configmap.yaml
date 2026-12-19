@@ -12,8 +12,25 @@ data:
           api_base: https://api.githubcopilot.com
           extra_headers:
             copilot-integration-id: copilot-developer-cli
+      - model_name: llama-ryzen/*
+        litellm_params:
+          model: openai/*
+          api_base: os.environ/LLAMA_API_BASE_RYZEN
+          api_key: os.environ/LLAMA_API_KEY_RYZEN
+          request_timeout: 600
+      - model_name: llama-framework/*
+        litellm_params:
+          model: openai/*
+          api_base: os.environ/LLAMA_API_BASE_FRAMEWORK
+          api_key: os.environ/LLAMA_API_KEY_FRAMEWORK
+          request_timeout: 600
     litellm_settings:
+      personal_key_model_access_from_teams: true
+      check_provider_endpoint: true
       drop_params: true
+    router_settings:
       num_retries: 2
     general_settings:
       master_key: os.environ/LITELLM_MASTER_KEY
+      disable_env_credential_login: true
+      store_model_in_db: true
