@@ -26,6 +26,14 @@ data:
           request_timeout: 600
     litellm_settings:
       personal_key_model_access_from_teams: true
+      default_internal_user_params:
+        user_role: internal_user
+        models: []
+      key_generation_settings:
+        personal_key_generation:
+          allowed_user_roles:
+            - proxy_admin
+            - internal_user
       check_provider_endpoint: true
       drop_params: true
     router_settings:
