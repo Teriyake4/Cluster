@@ -5,25 +5,6 @@ metadata:
   namespace: litellm
 data:
   config.yaml: |
-    model_list:
-      - model_name: github_copilot/*
-        litellm_params:
-          model: github_copilot/*
-          api_base: https://api.githubcopilot.com
-          extra_headers:
-            copilot-integration-id: copilot-developer-cli
-      - model_name: llama-ryzen/*
-        litellm_params:
-          model: openai/*
-          api_base: os.environ/LLAMA_API_BASE_RYZEN
-          api_key: os.environ/LLAMA_API_KEY_RYZEN
-          request_timeout: 600
-      - model_name: llama-framework/*
-        litellm_params:
-          model: openai/*
-          api_base: os.environ/LLAMA_API_BASE_FRAMEWORK
-          api_key: os.environ/LLAMA_API_KEY_FRAMEWORK
-          request_timeout: 600
     litellm_settings:
       personal_key_model_access_from_teams: true
       default_internal_user_params:
@@ -42,3 +23,57 @@ data:
       master_key: os.environ/LITELLM_MASTER_KEY
       disable_env_credential_login: true
       store_model_in_db: true
+
+    model_list:
+      - model_name: github_copilot/*
+        litellm_params:
+          model: github_copilot/*
+          api_base: https://api.githubcopilot.com
+          extra_headers:
+            copilot-integration-id: copilot-developer-cli
+      # - model_name: llama-ryzen/*
+      #   litellm_params:
+      #     model: openai/*
+      #     api_base: os.environ/LLAMA_API_BASE_RYZEN
+      #     api_key: os.environ/LLAMA_API_KEY_RYZEN
+      #     request_timeout: 600
+      # - model_name: llama-framework/*
+      #   litellm_params:
+      #     model: openai/*
+      #     api_base: os.environ/LLAMA_API_BASE_FRAMEWORK
+      #     api_key: os.environ/LLAMA_API_KEY_FRAMEWORK
+      #     request_timeout: 600
+      - model_name: llama-ryzen/Muse-Glimmer-30B-IQ3_XXS-DFlash
+        litellm_params:
+          model: openai/Muse-Glimmer-30B-IQ3_XXS-DFlash
+          api_base: os.environ/LLAMA_API_BASE_RYZEN
+          api_key: os.environ/LLAMA_API_KEY_RYZEN
+          request_timeout: 600
+        model_info:
+          display_name: "ryzen/Muse-Glimmer-1.5-30B"
+          max_input_tokens: 262144
+          supports_reasoning: true
+          reasoning_effort_levels: ["low", "medium", "high", "xhigh"]
+      - model_name: llama-ryzen/Qwen4-35B-A3B-IQ3_XSS
+        litellm_params:
+          model: openai/Qwen4-35B-A3B-IQ3_XSS
+          api_base: os.environ/LLAMA_API_BASE_RYZEN
+          api_key: os.environ/LLAMA_API_KEY_RYZEN
+          request_timeout: 600
+          reasoning_effort: high
+        model_info:
+          display_name: "ryzen/Qwen4-35B-A3B"
+          max_input_tokens: 262144
+          supports_reasoning: true
+          reasoning_effort_levels: ["off", "low", "high", "xhigh"]
+      - model_name: llama-framework/Gemma4-26B-A4B-QAT
+        litellm_params:
+          model: openai/Gemma4-26B-A4B-QAT
+          api_base: os.environ/LLAMA_API_BASE_FRAMEWORK
+          api_key: os.environ/LLAMA_API_KEY_FRAMEWORK
+          request_timeout: 600
+        model_info:
+          display_name: "framework/Gemma4-26B-A4B"
+          max_input_tokens: 65536
+          supports_reasoning: true
+          reasoning_effort_levels: ["off", "high"]
