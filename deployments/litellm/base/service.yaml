@@ -6,6 +6,7 @@ metadata:
 spec:
   selector:
     app: litellm
+    role: api
   ports:
     - protocol: TCP
       port: 4000

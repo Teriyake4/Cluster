@@ -1,20 +1,33 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: litellm
+  name: litellm-api
   namespace: litellm
   labels:
     app: litellm
+    role: api
 spec:
-  replicas: 1
+  replicas: 2
   selector:
     matchLabels:
       app: litellm
+      role: api
   template:
     metadata:
       labels:
         app: litellm
+        role: api
     spec:
+      affinity:
+        podAntiAffinity:
+          preferredDuringSchedulingIgnoredDuringExecution:
+            - weight: 100
+              podAffinityTerm:
+                labelSelector:
+                  matchLabels:
+                    app: litellm
+                    role: api
+                topologyKey: kubernetes.io/hostname
       containers:
         - name: litellm
           image: ghcr.io/berriai/litellm:v1.111.1
@@ -81,6 +94,8 @@ spec:
               value: "/copilot-token"
             - name: GITHUB_COPILOT_ACCESS_TOKEN_FILE
               value: "access-token"
+            - name: DISABLE_ADMIN_UI
+              value: "true"
             - name: LITELLM_DISABLE_NO_REDIS_WARNING
               value: "True"
             - name: NO_DOCS
@@ -101,10 +116,10 @@ spec:
             periodSeconds: 10
           resources:
             requests:
-              cpu: "1000m"
-              memory: "1Gi"
+              cpu: "500m"
+              memory: "512Mi"
             limits:
-              cpu: "2000m"
+              cpu: "1000m"
               memory: "2Gi"
           volumeMounts:
             - name: config

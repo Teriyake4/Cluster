@@ -10,6 +10,9 @@ secretGenerator:
       - .env
 resources:
   - ../../base
+replicas:
+  - name: litellm-api
+    count: 1
 patches:
   - target:
       kind: Ingress
@@ -25,10 +28,24 @@ patches:
           - host: dev.litellm.cluster.local
             http:
               paths:
-                - path: /
+                - path: /v1
                   pathType: Prefix
                   backend:
                     service:
                       name: litellm-service
+                      port:
+                        number: 4000
+                - path: /ui
+                  pathType: Prefix
+                  backend:
+                    service:
+                      name: litellm-ui-service
+                      port:
+                        number: 4000
+                - path: /
+                  pathType: Prefix
+                  backend:
+                    service:
+                      name: litellm-ui-service
                       port:
                         number: 4000

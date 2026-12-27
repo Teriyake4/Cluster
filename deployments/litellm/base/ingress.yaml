@@ -15,20 +15,48 @@ spec:
     - host: litellm.elmatcha.lan
       http:
         paths:
-          - path: /
+          - path: /v1
             pathType: Prefix
             backend:
               service:
                 name: litellm-service
                 port:
                   number: 4000
-    - host: litellm.elmatcha.ianchao.com
-      http:
-        paths:
+          - path: /ui
+            pathType: Prefix
+            backend:
+              service:
+                name: litellm-ui-service
+                port:
+                  number: 4000
           - path: /
             pathType: Prefix
             backend:
               service:
+                name: litellm-ui-service
+                port:
+                  number: 4000
+    - host: litellm.elmatcha.ianchao.com
+      http:
+        paths:
+          - path: /v1
+            pathType: Prefix
+            backend:
+              service:
                 name: litellm-service
+                port:
+                  number: 4000
+          - path: /ui
+            pathType: Prefix
+            backend:
+              service:
+                name: litellm-ui-service
+                port:
+                  number: 4000
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: litellm-ui-service
                 port:
                   number: 4000

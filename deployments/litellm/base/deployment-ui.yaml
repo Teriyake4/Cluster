@@ -1,0 +1,127 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: litellm-ui
+  namespace: litellm
+  labels:
+    app: litellm
+    role: ui
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: litellm
+      role: ui
+  template:
+    metadata:
+      labels:
+        app: litellm
+        role: ui
+    spec:
+      containers:
+        - name: litellm
+          image: ghcr.io/berriai/litellm:v1.111.1
+          imagePullPolicy: IfNotPresent
+          args:
+            - "--config"
+            - "/app/config.yaml"
+            - "--port"
+            - "4000"
+            - "--host"
+            - "0.0.0.0"
+            - "--num_workers"
+            - "1"
+          ports:
+            - containerPort: 4000
+              protocol: TCP
+          env:
+            - name: LITELLM_MASTER_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: litellm-secrets
+                  key: LITELLM_MASTER_KEY
+            - name: SALT_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: litellm-secrets
+                  key: SALT_KEY
+            - name: UI_USERNAME
+              valueFrom:
+                secretKeyRef:
+                  name: litellm-secrets
+                  key: UI_USERNAME
+            - name: UI_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: litellm-secrets
+                  key: UI_PASSWORD
+            - name: DATABASE_URL
+              valueFrom:
+                secretKeyRef:
+                  name: litellm-secrets
+                  key: DATABASE_URL
+            - name: LLAMA_API_KEY_RYZEN
+              valueFrom:
+                secretKeyRef:
+                  name: litellm-secrets
+                  key: LLAMA_API_KEY_RYZEN
+            - name: LLAMA_API_KEY_FRAMEWORK
+              valueFrom:
+                secretKeyRef:
+                  name: litellm-secrets
+                  key: LLAMA_API_KEY_FRAMEWORK
+            - name: LLAMA_API_BASE_RYZEN
+              valueFrom:
+                secretKeyRef:
+                  name: litellm-secrets
+                  key: LLAMA_API_BASE_RYZEN
+            - name: LLAMA_API_BASE_FRAMEWORK
+              valueFrom:
+                secretKeyRef:
+                  name: litellm-secrets
+                  key: LLAMA_API_BASE_FRAMEWORK
+            - name: GITHUB_COPILOT_TOKEN_DIR
+              value: "/copilot-token"
+            - name: GITHUB_COPILOT_ACCESS_TOKEN_FILE
+              value: "access-token"
+            - name: LITELLM_DISABLE_NO_REDIS_WARNING
+              value: "True"
+            - name: NO_DOCS
+              value: "True"
+            - name: NO_OPENAPI
+              value: "True"
+          livenessProbe:
+            httpGet:
+              path: /health/liveliness
+              port: 4000
+            initialDelaySeconds: 30
+            periodSeconds: 10
+          readinessProbe:
+            httpGet:
+              path: /health/readiness
+              port: 4000
+            initialDelaySeconds: 10
+            periodSeconds: 10
+          resources:
+            requests:
+              cpu: "1000m"
+              memory: "1Gi"
+            limits:
+              cpu: "2000m"
+              memory: "2Gi"
+          volumeMounts:
+            - name: config
+              mountPath: /app/config.yaml
+              subPath: config.yaml
+            - name: copilot-token
+              mountPath: /copilot-token
+      volumes:
+        - name: config
+          configMap:
+            name: litellm-config
+        - name: copilot-token
+          secret:
+            secretName: litellm-secrets
+            items:
+              - key: GITHUB_COPILOT_TOKEN
+                path: access-token
